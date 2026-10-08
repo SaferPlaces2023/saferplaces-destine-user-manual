@@ -1,0 +1,80 @@
+/* ==========================================================================
+   DestinE-style dark skin for sphinx_rtd_theme
+   Base: destine-sphinx-template/service-doc.css (navy #0D1527, white text,
+   Roboto, #00365D table headers). Sections marked [ADDED] extend the
+   template to cover components used in this manual (admonitions, TODO
+   boxes, graphviz diagrams, glossary, figures) that would otherwise render
+   light-on-light or dark-on-dark.
+   ========================================================================== */
+
+@font-face { font-family: "Roboto-Regular"; src: url("./fonts/Roboto/Roboto-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Roboto-Bold";    src: url("./fonts/Roboto/Roboto-Bold.ttf") format("truetype"); }
+
+:root {
+  --bg: #0D1527; --fg: #FFFFFF; --muted: #9B9B9B; --link: #2980B9; --th: #00365D;
+  /* [ADDED] */
+  --panel: #16213A; --border: #2A3A5C; --todo: #E8A33D;
+}
+
+body, .rst-content, .wy-nav-content, code, pre, .rst-content code {
+  font-family: "Roboto-Regular", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, h4, h5, h6, .rst-content h1, .rst-content h2, .rst-content h3 {
+  font-family: "Roboto-Bold", Roboto, Helvetica, Arial, sans-serif; color: var(--fg);
+}
+body { color: var(--fg); background: var(--bg); }
+.wy-body-for-nav, .wy-nav-side, .wy-side-nav-search, .wy-nav-content-wrap, .wy-nav-content {
+  background: var(--bg);
+}
+.wy-nav-content { max-width: 1920px; }
+div[role="navigation"]:not(.wy-menu) { display: none; }
+
+a { color: #FCFCFC; }
+.rst-content a.reference.external { color: var(--link); }
+
+.rst-content table.docutils thead th, .wy-table thead th { color: var(--fg); background: var(--th); }
+.rst-content table.docutils td,
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td,
+.wy-table-odd td, .wy-table-striped tr:nth-child(2n-1) td { background: var(--bg); color: var(--fg); }
+
+.wy-menu-vertical li button.toctree-expand, .wy-menu-vertical li span.toctree-expand { color: #999; }
+
+/* --- [ADDED] internal links (doc/term references) stay readable -------- */
+.rst-content a.reference.internal { color: #8CC8EE; }
+.rst-content a.reference.internal:hover, .rst-content a.reference.external:hover { text-decoration: underline; }
+
+/* --- [ADDED] table borders on dark background --------------------------- */
+.rst-content table.docutils, .rst-content table.docutils td, .rst-content table.docutils th {
+  border-color: var(--border);
+}
+
+/* --- [ADDED] admonitions (note, warning, ...) ---------------------------- */
+.rst-content .admonition, .rst-content .note, .rst-content .warning,
+.rst-content .tip, .rst-content .important, .rst-content .seealso {
+  background: var(--panel); color: var(--fg); border-left: 4px solid var(--link);
+}
+.rst-content .admonition-title { background: var(--th) !important; color: var(--fg); }
+.rst-content .warning, .rst-content .caution { border-left-color: #E74C3C; }
+.rst-content .warning .admonition-title { background: #7A2A22 !important; }
+
+/* --- [ADDED] TODO boxes: visible in draft builds only -------------------- */
+.rst-content .admonition-todo { background: rgba(232,163,61,.12); border-left: 4px solid var(--todo); }
+.rst-content .admonition-todo .admonition-title { background: var(--todo) !important; color: #1A1A1A; }
+
+/* --- [ADDED] graphviz diagrams and figures: light card on dark page ------ */
+.rst-content .graphviz img, .rst-content .graphviz object, img.graphviz {
+  background: #FFFFFF; padding: 12px; border-radius: 6px; max-width: 100%;
+}
+.rst-content .figure .caption, .rst-content figcaption { color: var(--muted); }
+
+/* --- [ADDED] glossary and definition lists ------------------------------ */
+.rst-content dl:not(.docutils) dt, .rst-content dl.glossary dt {
+  color: var(--fg); background: var(--panel); border-top: 3px solid var(--link);
+}
+
+/* --- [ADDED] search results and highlighted terms ----------------------- */
+.rst-content .highlighted { background: #FFE58F; color: #000; }
+
+/* --- [ADDED] code blocks: dark text inside the light pygments box -------- */
+.rst-content div[class^="highlight"] pre, .rst-content pre.literal-block { color: #1A1A1A; }
+.rst-content div[class^="highlight"] { border-color: var(--border); }
