@@ -33,3 +33,10 @@ This manual assumes you:
 {doc}`access` and {doc}`first-session` take you from login to your first result.
 The **User guide** covers each type of analysis in detail. The **Reference**
 section describes architecture, data sources and known limitations.
+
+## Authors
+
+This manual is written and maintained by
+[Stefano Bagli](https://github.com/stebubu) (GECOsistema S.r.l.).
+Sources are on GitHub at
+[SaferPlaces2023/saferplaces-destine-user-manual](https://github.com/SaferPlaces2023/saferplaces-destine-user-manual).
