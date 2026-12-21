@@ -1,7 +1,7 @@
 # Sphinx configuration — SaferPlaces Agentic AI User Manual (DestinE)
 import os
 
-project = "SaferPlaces Agentic AI — User Manual"
+project = "SaferPlaces Agentic AI"
 author = "GECOsistema S.r.l."
 copyright = "2026, GECOsistema S.r.l."
 release = "0.1-draft"
@@ -15,6 +15,7 @@ extensions = [
 ]
 
 myst_enable_extensions = ["substitution", "colon_fence", "deflist"]
+myst_heading_anchors = 3
 myst_substitutions = {
     "product": "SaferPlaces Agentic AI",
     "platform": "Destination Earth (DestinE)",
@@ -32,7 +33,9 @@ numfig = True
 graphviz_output_format = "svg"
 
 html_theme = "sphinx_rtd_theme"
-html_title = project
+html_title = "SaferPlaces Agentic AI — User Manual"
 html_short_title = "SaferPlaces Agentic AI"
 html_static_path = ["_static"]
 html_css_files = ["service-doc.css"]
+html_logo = "_static/img/saferplaces-logo-white.svg"
+html_theme_options = {"logo_only": False}

@@ -26,6 +26,7 @@ getting-started/first-session
 :maxdepth: 2
 :caption: User guide
 
+user-guide/workspace-overview
 user-guide/conversation
 user-guide/flood-simulation
 user-guide/forecasting
