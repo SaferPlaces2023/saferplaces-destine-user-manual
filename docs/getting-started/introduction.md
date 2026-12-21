@@ -37,6 +37,7 @@ section describes architecture, data sources and known limitations.
 ## Authors
 
 This manual is written and maintained by
-[Stefano Bagli](https://github.com/stebubu) (GECOsistema S.r.l.).
+[Stefano Bagli](https://github.com/stebubu) and
+[Francesca Renzi](https://github.com/FRANRENZI) (GECOsistema S.r.l.).
 Sources are on GitHub at
 [SaferPlaces2023/saferplaces-destine-user-manual](https://github.com/SaferPlaces2023/saferplaces-destine-user-manual).
