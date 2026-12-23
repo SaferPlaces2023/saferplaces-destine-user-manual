@@ -1,14 +1,29 @@
 # Capabilities overview
 
-| Capability | Service | Status in this release |
-|---|---|---|
-| Pluvial flood hazard mapping | SaferRain | TODO |
-| Building-level exposure/impact | SaferBuildings | TODO |
-| Wildfire analysis | SaferFire | TODO |
-| Digital twin of an area | DigitalTwin | TODO |
-| Precipitation nowcast/forecast retrieval | SaferCast (DPC, MeteoBlue) | TODO |
-| Climate scenario analysis | DestinE Climate Adaptation DT | TODO |
+The table lists what {{ product }} can do and the SaferPlaces service the
+assistant calls for each capability.
+
+| Capability | Service | What it produces | Status in this release |
+|---|---|---|---|
+| Pluvial flood hazard mapping (rapid) | SaferRain | Maximum water depth from a rainfall intensity or rainfall map | Available |
+| Pluvial and coastal flood simulation (hydrodynamic) | UnTRIM 2D | Water depth in time from rain and/or extreme sea level | TODO |
+| Coastal flood hazard mapping | SaferCoast | Water depth from an extreme sea level or a return period (historical or SSP5-8.5), with optional barriers | TODO |
+| Building-level exposure | SaferBuildings | Flooded buildings, water-depth statistics, summaries by building type | Available |
+| Building damage estimation | SaferDamage | Estimated damage per building from a water-depth map | TODO |
+| Satellite flood mapping | SaferSat | Flooded areas detected from Sentinel-1 SAR imagery for an area and event date | TODO |
+| Wildfire spread simulation | SaferFire | Fire-spread maps from ignition points, wind and fuel moisture | TODO |
+| Digital twin of an area | DigitalTwin, Terra-Twin | DEM, buildings, land use, sea mask and thematic layers (hydrology, land cover, soil) | TODO |
+| Precipitation nowcast/forecast retrieval | SaferCast (DPC, MeteoBlue) | Observed and forecast rainfall for forecast-driven analysis | TODO |
+| Climate scenario analysis | DestinE Climate Adaptation DT | Climate-projected inputs for scenarios | TODO |
+
+*Available* means the capability has been demonstrated end to end through the
+assistant in the current workspace.
 
 ```{todo}
-Fill the status column (Available / Beta / Planned) for each capability.
+Fill the remaining status cells (Available / Beta / Planned) for DestinE users.
+The services listed are all exposed by the SaferPlaces processing API
+(OGC API – Processes); confirm which ones the agent offers in this release.
 ```
+
+See {doc}`../user-guide/flood-simulation` and
+{doc}`../user-guide/digital-twin` for details on each service.
