@@ -99,18 +99,58 @@ Confirm which building providers are available to DestinE users outside Italy
 and list the optional additional operations (add_ops) exposed through the agent.
 ```
 
+## Damage estimation (SaferDamage)
+
+SaferDamage goes one step beyond exposure: it estimates the **economic damage**
+to each building from the water depth that reaches it, using depth–damage
+functions.
+
+| Input | Meaning | Default |
+|---|---|---|
+| Water depth | A water-depth raster in the project | — (required) |
+| Buildings | Buildings layer of the digital twin | Digital twin buildings |
+| Damage type | Damage function to apply (for example residential) | Model default |
+| Value per m² | Replacement value of buildings, in EUR per m² | Model default |
+| Buffer | Distance around each building where water is read, in metres | 2 m |
+
+The output is a buildings layer with the estimated damage per building, which
+the assistant can total by area or building type.
+
+Example request:
+*"Estimate the damage to residential buildings for this flood, with a value of
+1,500 EUR per square metre."*
+
+```{todo}
+Document the default damage functions and value per m², and the region(s) they
+are calibrated for.
+```
+
 ## Wildfire (SaferFire)
 
 SaferFire simulates how a wildfire spreads from one or more ignition points
-over the terrain, given wind and fuel-moisture conditions. The output is a set
-of fire-spread maps showing the burnt area over time.
+over the terrain. The fuel map is derived from land use, and the spread is
+driven by wind and fuel moisture.
+
+| Input | Meaning | Default |
+|---|---|---|
+| Ignition points | One or more points where the fire starts | — (required) |
+| Area | Simulation domain | Extent of the DEM |
+| Wind speed and direction | Wind fields, in m/s and degrees (meteorological convention) | — (required) |
+| Fuel moisture | Fuel moisture, from 0 (dry) to 1 (wet) | 0 |
+| Land use | Source of the fuel map: ESA WorldCover, Emilia-Romagna land use, or a custom map | — |
+| Start time | Date and time the fire starts | Now |
+| Duration | Maximum simulation time | Model default |
+| Output interval | How often the fire front is saved | Model default |
+
+The output is a series of maps of the fire front over time, from which the
+burnt area at each time step can be read.
 
 Example request:
-*"Simulate a fire starting here, with a 30 km/h north-westerly wind."*
+*"Simulate a fire starting at this point, with a 30 km/h north-westerly wind,
+for 6 hours."*
 
 ```{todo}
-Confirm whether SaferFire is exposed to DestinE users in this release (status
-Beta?). If yes, document inputs (ignition points, wind speed and direction,
-fuel moisture, simulation duration) and output layers; if not, remove this
-section.
+Confirm whether SaferFire is exposed to DestinE users in this release, where
+the wind fields come from when the user gives a single speed and direction,
+and add a screenshot of the output.
 ```

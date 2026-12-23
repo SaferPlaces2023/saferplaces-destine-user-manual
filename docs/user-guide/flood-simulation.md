@@ -47,8 +47,13 @@ You can also use your own DEM (see {doc}`data-access`).
 | Event duration | How long the rain (or sea level) lasts | 1 hour | *"a 3-hour storm"* |
 | Simulation length | When the simulation stops | 1 hour | *"simulate 6 hours"* |
 | Output interval | How often a water-depth snapshot is saved (UnTRIM 2D) | 10 minutes | *"save a map every 30 minutes"* |
-| Manning's n | Surface roughness | 0.02 | *"use a roughness of 0.03"* |
+| Manning's n | Surface roughness (UnTRIM 2D) | 0.02 | *"use a roughness of 0.03"* |
 | Cell size | Model cell side, in DEM pixels (UnTRIM 2D) | 25 pixels | *"use a finer grid"* |
+
+SaferRain can also account for the sewer network: if a pipeline layer is
+available for the area, it first estimates the rain drained by the sewers
+(SaferSewage) and floods the terrain only with the remaining *net rain*. Ask
+for it explicitly: *"use the sewer network layer"*.
 
 ### Coastal scenarios (SaferCoast, UnTRIM 2D)
 
@@ -96,8 +101,9 @@ Add screenshots for steps 2–5.
 | Water-depth snapshots (UnTRIM 2D) | Water depth at each output interval, for animation and timing | metres |
 | Flood extent | Cells where water depth is above a threshold | — |
 
-Results are raster maps, delivered as Cloud-Optimized GeoTIFF (COG) by default
-or as standard GeoTIFF on request. On the map they are shown with a continuous
+Results are raster maps in GeoTIFF or Cloud-Optimized GeoTIFF (COG) format;
+the default depends on the model (UnTRIM 2D and SaferCoast: COG; SaferRain:
+GeoTIFF) and you can ask for the other one. On the map they are shown with a continuous
 blue ramp (darker = deeper).
 
 When reading the results, keep in mind:
@@ -107,8 +113,9 @@ When reading the results, keep in mind:
   forecast-driven analysis see {doc}`forecasting`.
 - **Resolution matters.** Narrow streets, underpasses and small channels may
   not be resolved on coarse DEMs.
-- **Drainage is simplified.** Sewer networks are not modelled explicitly, so
-  shallow depths should be read with care.
+- **Drainage is simplified.** Sewers are taken into account only when SaferRain
+  is run with a pipeline layer, and then only as a reduction of the rain; in
+  all other cases shallow depths should be read with care.
 - **Defences must be in the data.** Barriers not present in the DEM or in a
   barrier file are not taken into account.
 

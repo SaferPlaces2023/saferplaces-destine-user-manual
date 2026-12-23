@@ -26,4 +26,5 @@ The services listed are all exposed by the SaferPlaces processing API
 ```
 
 See {doc}`../user-guide/flood-simulation` and
-{doc}`../user-guide/digital-twin` for details on each service.
+{doc}`../user-guide/digital-twin` and {doc}`../user-guide/satellite`
+for details on each service.

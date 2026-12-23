@@ -30,4 +30,34 @@ Nowcasting
 Argo Workflow
   The workflow engine that runs SaferPlaces and SaferCast services as
   containerised jobs.
+
+Artifact
+  An output saved in the project's Artifacts panel, such as a report (HTML) or
+  an analysis export (JSON), with its format and the service that produced it.
+
+COG
+  Cloud-Optimized GeoTIFF: a GeoTIFF organised so that parts of it can be read
+  over the web without downloading the whole file.
+
+ESL
+  Extreme sea level: the water level at sea, in metres, used to drive a
+  coastal flood scenario.
+
+HAND
+  Height Above Nearest Drainage: the vertical distance of each cell from the
+  nearest stream; low values indicate flood-prone areas.
+
+Manning's n
+  Roughness coefficient of the ground surface; higher values slow the water down.
+
+SAR
+  Synthetic Aperture Radar: a satellite radar (such as Sentinel-1) that images
+  the ground through clouds and at night, used by SaferSat to detect water.
+
+Sea mask
+  A raster that marks sea cells (1) and land cells (0), used by coastal models.
+
+TWI
+  Topographic Wetness Index: an index of where water tends to accumulate,
+  computed from slope and upstream area.
 ```

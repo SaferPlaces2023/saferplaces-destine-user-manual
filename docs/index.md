@@ -31,6 +31,7 @@ user-guide/conversation
 user-guide/flood-simulation
 user-guide/forecasting
 user-guide/digital-twin
+user-guide/satellite
 user-guide/data-access
 user-guide/results
 ```

@@ -4,9 +4,14 @@ This walkthrough takes you from an empty conversation to your first flood map.
 
 ## 1. Open a new conversation
 
+Open {{ product }} and create or open a project. The workspace shows the map
+in the centre, the side panels (Artifacts, Browser, Layers) on the left and the
+**SaferPlaces AI Assistant** on the right. To start a fresh conversation, use
+**Clear conversation** in the assistant header. See
+{doc}`../user-guide/workspace-overview` for a tour of the interface.
+
 ```{todo}
-Describe the interface layout: chat panel, map panel, layer list, job status
-area. Add an annotated screenshot.
+Add an annotated screenshot.
 ```
 
 ## 2. Describe your area and question
@@ -43,7 +48,11 @@ Describe job states as shown to the user and typical run times.
 
 ## 5. Explore the result
 
-```{todo}
-Describe how results appear (map layers, legend, summary text) and what the
-user can do next (compare, refine, export).
-```
+The result is added to the map as a new layer, with its legend in the
+**Layer legends** panel, and the assistant writes a short summary in the chat.
+From here you can:
+
+- **refine** it: *"repeat with 150 mm/h"*;
+- **analyse** it: *"which buildings have more than 30 cm of water?"*;
+- **compare** scenarios with **View → Split View**;
+- **export** it or create a report (see {doc}`../user-guide/results`).
