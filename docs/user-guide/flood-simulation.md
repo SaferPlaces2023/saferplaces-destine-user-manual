@@ -12,6 +12,7 @@ cloud and adds the resulting water-depth map to your project.
 | **SaferRain** | Pluvial | Fast raster model that computes water depth from rainfall over a DEM. | Rapid screening of a design storm over a whole town. |
 | **UnTRIM 2D** | Pluvial and coastal (combined) | Full 2D hydrodynamic model; simulates how water moves in time from rain and/or an extreme sea level. | Detailed studies where flow paths, timing and sea–rain interaction matter. |
 | **SaferCoast** | Coastal | Computes the area flooded by an extreme sea level, optionally behind barriers. | Storm-surge and sea-level-rise scenarios along the coast. |
+| **SWClone** | Pluvial, coastal and river | 2D semi-implicit shallow-water model with subgrid; takes rain, sea level and river inflows. Heavier, runs on a dedicated multi-core machine. | High-accuracy runs, and events where river inflows matter. |
 
 ```{note}
 If you do not name a model, the assistant chooses one from your request: a
@@ -20,9 +21,13 @@ mentions time evolution or combined rain and sea level goes to UnTRIM 2D, and a
 pure sea-level question goes to SaferCoast.
 ```
 
+As an indication, a SaferRain run over a 3 × 3 km area at 5 m resolution takes
+under a minute; SWClone and UnTRIM 2D runs take longer and are queued on the
+cloud.
+
 ```{todo}
-Confirm typical resolution and run time for each model on DestinE, and whether
-swclone (SaferRiver, river inflows) is exposed to users in this release.
+Confirm typical resolution and run time for each model on DestinE, and how
+river inflows are given to SWClone through the assistant.
 ```
 
 ## Inputs

@@ -13,8 +13,8 @@ operational or regulatory decisions.
   missing from the DEM or the barrier layer are ignored.
 - Sewers are represented only by SaferRain's net-rain option, as a reduction
   of the rain; no model simulates flow inside the pipes.
-- River inflows are not represented in the pluvial and coastal models
-  offered here.
+- River inflows are represented only in SWClone; SaferRain, SaferCoast and
+  UnTRIM 2D do not include them.
 - SaferRain gives the final water distribution, not its evolution in time; use
   UnTRIM 2D when timing and flow paths matter.
 - SaferCoast spreads an extreme sea level over the land; wave overtopping and

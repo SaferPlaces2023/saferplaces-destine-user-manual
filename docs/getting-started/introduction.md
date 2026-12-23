@@ -13,9 +13,17 @@ assistant:
 3. retrieves the input data and runs the simulations on DestinE infrastructure;
 4. returns the results as maps, layers and a written explanation.
 
+```{figure} ../_static/img/ui/workspace-overview.jpg
+:alt: The SaferPlaces Agentic AI workspace
+:width: 100%
+
+The {{ product }} workspace: map, layers, results and the AI assistant in one
+place.
+```
+
 ```{todo}
 Add a one-paragraph description in Stefano's words of the product's value for
-DestinE users, and a screenshot of the main interface (`_static/img/overview.png`).
+DestinE users.
 ```
 
 ## Who this manual is for

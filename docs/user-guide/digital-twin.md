@@ -39,6 +39,21 @@ Confirm the DEM sources used on DestinE (LiDAR coverage, Copernicus DEM 30 m
 fallback) and the list of soil and land-cover layers delivered by Terra-Twin.
 ```
 
+### What a typical activation returns
+
+When you ask *"activate the digital twin in Toulouse with a bbox of 3 km in the
+city centre"*, the assistant requests the default layers — **DEM**,
+**buildings** and **roads** — and adds them to the map. In that example:
+
+| Layer | Type | Content |
+|---|---|---|
+| DEM | Raster (COG) | Digital terrain model on a 5 m grid |
+| Roads | Vector | 7,884 road segments, with class and subtype |
+| Buildings | Vector | 20,091 footprints, with height, subtype, class and an underground flag |
+
+Ask for more layers when you need them, for example *"add land use, slope and
+hydrology layers to the twin"*.
+
 ## When it is built
 
 - **Automatically**, before a flood simulation or building analysis, when the

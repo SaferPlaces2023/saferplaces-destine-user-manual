@@ -78,3 +78,19 @@ a { color: #FCFCFC; }
 /* --- [ADDED] code blocks: dark text inside the light pygments box -------- */
 .rst-content div[class^="highlight"] pre, .rst-content pre.literal-block { color: #1A1A1A; }
 .rst-content div[class^="highlight"] { border-color: var(--border); }
+
+/* Screenshots floated next to text: keep them narrow so the text stays readable */
+.rst-content figure.align-right,
+.rst-content div.figure.align-right {
+  max-width: 260px;
+  margin: 0 0 1em 1.5em;
+}
+.rst-content figure.align-right img,
+.rst-content div.figure.align-right img {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 768px) {
+  .rst-content figure.align-right,
+  .rst-content div.figure.align-right { float: none; max-width: 100%; margin: 1em 0; }
+}

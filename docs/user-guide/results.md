@@ -10,6 +10,19 @@ Every result the assistant produces appears in three places:
 - **In the chat**, as a short written summary of the main numbers.
 - **In the Artifacts panel**, for reports and data exports.
 
+```{figure} ../_static/img/ui/map-legends.png
+:alt: Layer legends
+:width: 260px
+:align: right
+
+Legends of the result layers: flooded buildings by depth class, water depth
+ramp and DEM.
+```
+
+```{raw} html
+<div style="clear: both"></div>
+```
+
 ### Working with result layers
 
 | Task | How |
@@ -18,7 +31,9 @@ Every result the assistant produces appears in three places:
 | Change colours or classes | **Style** panel on the right edge, or ask the assistant (*"use 5 depth classes"*) |
 | Compare two scenarios | **View → Split View**, with one scenario on each side |
 | See water in 3D | Turn on terrain on the map, or use **SaferPlaces → 3D flood view** |
+| Read values on the map | **Identify features** in the layer actions, then click on the map |
 | Query a result | Ask in the chat: *"What is the maximum depth in the old town?"* |
+| Add review notes | **Comments → Add Comment**, then click on the map |
 
 ## Exporting
 
@@ -32,9 +47,19 @@ Every result the assistant produces appears in three places:
 | Map for printing | Print layout | **Project → Print Layout** |
 | Narrative presentation | Story map | **Project → Story Map** |
 
+```{figure} ../_static/img/ui/panel-artifacts.png
+:alt: Artifacts panel
+:width: 280px
+:align: right
+```
+
 Each artifact card shows its format, its type (for example *Flooded Buildings
 Report*) and the service that produced it, with **Open** and **Download**
 buttons.
+
+```{raw} html
+<div style="clear: both"></div>
+```
 
 ```{todo}
 Confirm how files are stored on DestinE (download only, or also DestinE
